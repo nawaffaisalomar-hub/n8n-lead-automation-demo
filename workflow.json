@@ -1,0 +1,923 @@
+{
+  "name": "ديمو أتمتة العملاء (Demo)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "dc90cc69-023e-5415-8dde-79c2d934532d",
+      "name": "شغّلني أول مرة",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "عملاء_الديمو",
+        "columns": {
+          "column": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "mobile",
+              "type": "string"
+            },
+            {
+              "name": "mobile_ok",
+              "type": "boolean"
+            },
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "service",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "welcome_sent",
+              "type": "boolean"
+            },
+            {
+              "name": "followup_sent",
+              "type": "boolean"
+            },
+            {
+              "name": "replied_at",
+              "type": "date"
+            },
+            {
+              "name": "token",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "5212cd70-c757-5c90-ad6d-39ae73368868",
+      "name": "إنشاء جدول العملاء",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "اطلب خدمتك",
+        "formDescription": "نموذج تجريبي (Demo) لعرض الأتمتة، وليس لنشاط تجاري حقيقي.\nعبّ بياناتك وتوصلك رسالة ترحيب على إيميلك.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "الاسم",
+              "fieldName": "name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "رقم الجوال",
+              "fieldName": "mobile",
+              "placeholder": "05xxxxxxxx",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "الإيميل",
+              "fieldName": "email",
+              "fieldType": "email",
+              "placeholder": "name@example.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "الخدمة المطلوبة",
+              "fieldName": "service",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "تصميم موقع"
+                  },
+                  {
+                    "option": "متجر إلكتروني"
+                  },
+                  {
+                    "option": "أتمتة أعمال"
+                  },
+                  {
+                    "option": "استشارة"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "path": "demo-lead",
+          "buttonLabel": "إرسال الطلب",
+          "appendAttribution": false,
+          "customCss": ":root {\n  --font-family: Tajawal, 'Segoe UI', Tahoma, Arial, sans-serif;\n  --color-background: #f3f1ea;\n  --color-header: #1d2b28;\n  --color-label: #1d2b28;\n  --color-test-notice-text: #8a4b08;\n  --color-submit-btn-bg: #0f6b5c;\n  --color-focus-border: #0f6b5c;\n  --border-radius-card: 12px;\n  --border-radius-input: 8px;\n  --font-size-label: 15px;\n  --font-size-input: 16px;\n}\nbody { direction: rtl; }\n.card, .form-header, .form-header p { text-align: right; }\ninput, select, textarea { direction: rtl; text-align: right; }\ninput[type=email] { direction: ltr; }",
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "وصلنا طلبك. بتوصلك رسالة ترحيب على إيميلك بعد لحظات. (نموذج تجريبي)"
+            }
+          }
+        }
+      },
+      "id": "c1902125-db4d-5f72-ac7d-196f9c452f47",
+      "name": "نموذج العميل",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "119590bb-9eb2-5595-ab9d-fae66bfd7fb5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bb4c4319-213a-525f-9dcb-82b290657290",
+              "name": "from_email",
+              "value": "Demo <demo@example.com>",
+              "type": "string"
+            },
+            {
+              "id": "335f435f-e30a-5fc9-b22c-ced58d014894",
+              "name": "team_email",
+              "value": "team@example.com",
+              "type": "string"
+            },
+            {
+              "id": "4b80cd23-23d9-5fbb-bdd6-7888cc2e2a04",
+              "name": "n8n_url",
+              "value": "http://localhost:5678",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "810f43ac-75fe-59ef-b674-f1c93296a87b",
+      "name": "إعدادات الاستقبال",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f2dd6ecf-990b-5184-98f3-c4edd602be99",
+              "name": "name",
+              "value": "={{ $('نموذج العميل').item.json.name.trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "3b4c334f-434b-583c-9b88-5563d14f95ee",
+              "name": "mobile",
+              "value": "={{ '+966' + String($('نموذج العميل').item.json.mobile).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\\D/g, '').replace(/^(00)?966/, '').replace(/^0+/, '') }}",
+              "type": "string"
+            },
+            {
+              "id": "158fa89f-c569-551f-aed3-402f8858d012",
+              "name": "mobile_ok",
+              "value": "={{ /^5\\d{8}$/.test(String($('نموذج العميل').item.json.mobile).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\\D/g, '').replace(/^(00)?966/, '').replace(/^0+/, '')) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "9fac3c6c-987d-5f87-9b22-f7ef0ac6b4a3",
+              "name": "email",
+              "value": "={{ $('نموذج العميل').item.json.email.trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "bfdc3c43-549e-511a-941e-072896e4a44f",
+              "name": "service",
+              "value": "={{ $('نموذج العميل').item.json.service }}",
+              "type": "string"
+            },
+            {
+              "id": "4cc236c2-79b7-5352-806a-a14b89902f9c",
+              "name": "token",
+              "value": "={{ Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "da1fff83-0946-5390-bd39-b8445ff44254",
+      "name": "تنظيف البيانات",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "عملاء_الديمو"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "eq",
+              "keyValue": "={{ $json.email }}"
+            },
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "جديد"
+            }
+          ]
+        },
+        "returnAll": false,
+        "limit": 1
+      },
+      "id": "46b706f6-7b1d-5c38-9608-c6ea55600b6c",
+      "name": "هل عنده طلب مفتوح؟",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "عملاء_الديمو"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $('تنظيف البيانات').item.json.name }}",
+            "mobile": "={{ $('تنظيف البيانات').item.json.mobile }}",
+            "mobile_ok": "={{ $('تنظيف البيانات').item.json.mobile_ok }}",
+            "email": "={{ $('تنظيف البيانات').item.json.email }}",
+            "service": "={{ $('تنظيف البيانات').item.json.service }}",
+            "token": "={{ $('تنظيف البيانات').item.json.token }}",
+            "status": "جديد",
+            "welcome_sent": false,
+            "followup_sent": false
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "b6dc87a7-f30e-5f63-b9ab-5dd59c7acb1f",
+      "name": "تسجيل في الجدول",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('إعدادات الاستقبال').item.json.from_email }}",
+        "toEmail": "={{ $('إعدادات الاستقبال').item.json.team_email }}",
+        "subject": "=[Demo] عميل جديد: {{ $json.name }}",
+        "emailFormat": "html",
+        "html": "=<div dir=\"rtl\" style=\"background:#f3f1ea;padding:28px 12px;font-family:Tajawal,'Segoe UI',Tahoma,Arial,sans-serif;color:#1d2b28;line-height:1.9\"><div style=\"max-width:520px;margin:auto;background:#fff;border-radius:12px;padding:28px;text-align:right\"><h2 style=\"margin:0 0 12px;font-size:20px\">عميل جديد</h2><p style=\"margin:0\">الاسم: {{ String($json.name ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;') }}<br>الجوال: <span dir=\"ltr\">{{ String($json.mobile ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;') }}</span>{{ $json.mobile_ok ? '' : ' (تأكد من الرقم)' }}<br>الإيميل: {{ String($json.email ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;') }}<br>الخدمة: {{ String($json.service ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;') }}</p><p style=\"margin:20px 0 0\"><a href=\"{{ $('إعدادات الاستقبال').item.json.n8n_url }}/form/demo-replied?token={{ $json.token }}\" style=\"display:inline-block;background:#0f6b5c;color:#fff;text-decoration:none;padding:10px 22px;border-radius:8px\">رديت على العميل</a></p><p style=\"margin:12px 0 0;font-size:14px\">اضغطه بعد ما ترد، عشان ما توصل العميل رسالة متابعة.</p><p style=\"margin:26px 0 0;padding-top:14px;border-top:1px solid #e4e1d6;font-size:13px;color:#66736f\">رسالة من نموذج تجريبي (Demo) لعرض الأتمتة، وليست من نشاط تجاري حقيقي.</p></div></div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "22b5ba8e-76c8-5798-804f-100892e60b8f",
+      "name": "تنبيه الفريق",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1200,
+        -120
+      ],
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "8f810b63-e008-59e9-ac56-c67dc504e15c",
+              "leftValue": "={{ !$('هل عنده طلب مفتوح؟').item.json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5e88870f-d581-5037-85e6-6d0df6a4a2f9",
+      "name": "طلب أول؟",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('إعدادات الاستقبال').item.json.from_email }}",
+        "toEmail": "={{ $json.email }}",
+        "subject": "[Demo] وصلنا طلبك",
+        "emailFormat": "html",
+        "html": "=<div dir=\"rtl\" style=\"background:#f3f1ea;padding:28px 12px;font-family:Tajawal,'Segoe UI',Tahoma,Arial,sans-serif;color:#1d2b28;line-height:1.9\"><div style=\"max-width:520px;margin:auto;background:#fff;border-radius:12px;padding:28px;text-align:right\"><h2 style=\"margin:0 0 12px;font-size:20px\">حياك الله {{ String($json.name ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;') }}</h2><p style=\"margin:0\">وصلنا طلبك بخصوص <strong>{{ String($json.service ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;') }}</strong>، وتسجل عندنا. بيتواصل معك أحد من الفريق قريب.</p><p style=\"margin:26px 0 0;padding-top:14px;border-top:1px solid #e4e1d6;font-size:13px;color:#66736f\">رسالة من نموذج تجريبي (Demo) لعرض الأتمتة، وليست من نشاط تجاري حقيقي.</p></div></div>",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "={{ $('إعدادات الاستقبال').item.json.team_email }}"
+        }
+      },
+      "id": "8e22ba7b-45b6-53d1-9a48-8ac92c24ed29",
+      "name": "رسالة الترحيب",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        120
+      ],
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "عملاء_الديمو"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "token",
+              "condition": "eq",
+              "keyValue": "={{ $('تسجيل في الجدول').item.json.token }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "welcome_sent": true
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "b58d219d-9f32-5aea-adf5-aafee573e29f",
+      "name": "تسجيل إرسال الترحيب",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1680,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "تأكيد الرد على العميل",
+        "formDescription": "نموذج تجريبي (Demo). اضغط تأكيد إذا رديت على العميل، وبنوقف رسالة المتابعة.",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "hiddenField",
+              "fieldName": "token"
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "path": "demo-replied",
+          "buttonLabel": "تأكيد الرد",
+          "appendAttribution": false,
+          "customCss": ":root {\n  --font-family: Tajawal, 'Segoe UI', Tahoma, Arial, sans-serif;\n  --color-background: #f3f1ea;\n  --color-header: #1d2b28;\n  --color-label: #1d2b28;\n  --color-test-notice-text: #8a4b08;\n  --color-submit-btn-bg: #0f6b5c;\n  --color-focus-border: #0f6b5c;\n  --border-radius-card: 12px;\n  --border-radius-input: 8px;\n  --font-size-label: 15px;\n  --font-size-input: 16px;\n}\nbody { direction: rtl; }\n.card, .form-header, .form-header p { text-align: right; }\ninput, select, textarea { direction: rtl; text-align: right; }\ninput[type=email] { direction: ltr; }",
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "شكرًا، وصل تأكيدك."
+            }
+          }
+        }
+      },
+      "id": "8f4f68fb-d9c0-54b4-bc57-1a545af92fdd",
+      "name": "نموذج تأكيد الرد",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        480
+      ],
+      "webhookId": "497b6f91-5027-5fef-944a-57e8265da186"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "عملاء_الديمو"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "token",
+              "condition": "eq",
+              "keyValue": "={{ $json.token || 'missing' }}"
+            }
+          ]
+        },
+        "returnAll": false,
+        "limit": 1
+      },
+      "id": "c3eca63e-2976-5111-bfa5-924001ea53fb",
+      "name": "البحث عن العميل",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "عملاء_الديمو"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "eq",
+              "keyValue": "={{ $json.email }}"
+            },
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "جديد"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "تم الرد",
+            "replied_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "c984cf8f-a53b-5d42-9e1f-723c767b6a17",
+      "name": "تحديث الحالة: تم الرد",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "id": "2b17918a-dee7-55a0-9d53-aad16d463244",
+      "name": "كل ساعة",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        820
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bb4c4319-213a-525f-9dcb-82b290657290",
+              "name": "from_email",
+              "value": "Demo <demo@example.com>",
+              "type": "string"
+            },
+            {
+              "id": "335f435f-e30a-5fc9-b22c-ced58d014894",
+              "name": "team_email",
+              "value": "team@example.com",
+              "type": "string"
+            },
+            {
+              "id": "ae62afe1-5bd5-581f-baa4-35131749e094",
+              "name": "followup_after_hours",
+              "value": 24,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ab909749-2d06-57e2-91fe-9f6088f0231a",
+      "name": "إعدادات المتابعة",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        820
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "عملاء_الديمو"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "جديد"
+            },
+            {
+              "keyName": "welcome_sent",
+              "condition": "isTrue"
+            },
+            {
+              "keyName": "followup_sent",
+              "condition": "isFalse"
+            },
+            {
+              "keyName": "createdAt",
+              "condition": "lte",
+              "keyValue": "={{ $now.minus({ hours: $json.followup_after_hours }).toUTC().toISO() }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "43da9fde-32de-5d33-b29b-d5214be968a9",
+      "name": "عملاء بدون رد",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        820
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('إعدادات المتابعة').first().json.from_email }}",
+        "toEmail": "={{ $json.email }}",
+        "subject": "[Demo] طلبك ما زال عندنا",
+        "emailFormat": "html",
+        "html": "=<div dir=\"rtl\" style=\"background:#f3f1ea;padding:28px 12px;font-family:Tajawal,'Segoe UI',Tahoma,Arial,sans-serif;color:#1d2b28;line-height:1.9\"><div style=\"max-width:520px;margin:auto;background:#fff;border-radius:12px;padding:28px;text-align:right\"><h2 style=\"margin:0 0 12px;font-size:20px\">هلا {{ String($json.name ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;') }}</h2><p style=\"margin:0\">نعتذر على التأخير. طلبك بخصوص <strong>{{ String($json.service ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;') }}</strong> ما زال عندنا، وبنتواصل معك. إذا عندك تفاصيل زيادة، رد على هذي الرسالة.</p><p style=\"margin:26px 0 0;padding-top:14px;border-top:1px solid #e4e1d6;font-size:13px;color:#66736f\">رسالة من نموذج تجريبي (Demo) لعرض الأتمتة، وليست من نشاط تجاري حقيقي.</p></div></div>",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "={{ $('إعدادات المتابعة').first().json.team_email }}"
+        }
+      },
+      "id": "28fc404d-2de5-5ba5-ba77-97db83f24e9e",
+      "name": "رسالة المتابعة",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        720,
+        820
+      ],
+      "retryOnFail": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "عملاء_الديمو"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "token",
+              "condition": "eq",
+              "keyValue": "={{ $('عملاء بدون رد').item.json.token }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "followup_sent": true
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "35b86203-17bb-5137-bf0f-e9c615f00635",
+      "name": "تسجيل إرسال المتابعة",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        820
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## نموذج تجريبي (Demo)\nمو شغل لعميل. كل البيانات فيه وهمية.\n\n**قبل التشغيل:** شغّل هذا المسار مرة وحدة، واربط حساب SMTP بعقد الإيميل، وعدّل عقدتي الإعدادات.",
+        "width": 560,
+        "height": 400,
+        "color": 3
+      },
+      "id": "09e5d73e-6f40-5f62-be4f-02f2e5ec1a04",
+      "name": "ملاحظة عامة",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -640
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. استقبال العميل\nنموذج عربي، ثم تسجيل في الجدول، ثم تنبيه للفريق ورسالة ترحيب للعميل.",
+        "width": 1940,
+        "height": 520,
+        "color": 5
+      },
+      "id": "e57da80a-0ca9-5df6-909f-28f595ce85cf",
+      "name": "ملاحظة 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. الفريق رد\nزر في إيميل الفريق يفتح صفحة تأكيد ويوقف المتابعة.",
+        "width": 740,
+        "height": 310,
+        "color": 4
+      },
+      "id": "01e9fee3-6e4f-5688-8b57-48d15f2ccbe3",
+      "name": "ملاحظة 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        350
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. المتابعة\nإذا مرت 24 ساعة بدون رد، توصل العميل رسالة متابعة مرة وحدة.",
+        "width": 1220,
+        "height": 310,
+        "color": 6
+      },
+      "id": "1c9de256-dbab-5581-bf2c-866c840295ff",
+      "name": "ملاحظة 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        690
+      ]
+    }
+  ],
+  "connections": {
+    "شغّلني أول مرة": {
+      "main": [
+        [
+          {
+            "node": "إنشاء جدول العملاء",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نموذج العميل": {
+      "main": [
+        [
+          {
+            "node": "إعدادات الاستقبال",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "إعدادات الاستقبال": {
+      "main": [
+        [
+          {
+            "node": "تنظيف البيانات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تنظيف البيانات": {
+      "main": [
+        [
+          {
+            "node": "هل عنده طلب مفتوح؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "هل عنده طلب مفتوح؟": {
+      "main": [
+        [
+          {
+            "node": "تسجيل في الجدول",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تسجيل في الجدول": {
+      "main": [
+        [
+          {
+            "node": "تنبيه الفريق",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "طلب أول؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "طلب أول؟": {
+      "main": [
+        [
+          {
+            "node": "رسالة الترحيب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "رسالة الترحيب": {
+      "main": [
+        [
+          {
+            "node": "تسجيل إرسال الترحيب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نموذج تأكيد الرد": {
+      "main": [
+        [
+          {
+            "node": "البحث عن العميل",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "البحث عن العميل": {
+      "main": [
+        [
+          {
+            "node": "تحديث الحالة: تم الرد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "كل ساعة": {
+      "main": [
+        [
+          {
+            "node": "إعدادات المتابعة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "إعدادات المتابعة": {
+      "main": [
+        [
+          {
+            "node": "عملاء بدون رد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "عملاء بدون رد": {
+      "main": [
+        [
+          {
+            "node": "رسالة المتابعة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "رسالة المتابعة": {
+      "main": [
+        [
+          {
+            "node": "تسجيل إرسال المتابعة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Riyadh"
+  }
+}
